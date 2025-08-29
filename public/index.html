@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TwoOnly — Private Room</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>TwoOnly</h1>
+      <p class="tag">Temporary private room for two. No accounts. No history.</p>
+    </header>
+
+    <section id="setup" class="card">
+      <h2>Create or Join</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Create Room</h3>
+          <label>Display name</label>
+          <input id="creatorName" placeholder="Your name" />
+          <button id="createBtn">Create</button>
+          <div id="createInfo" class="muted"></div>
+        </div>
+
+        <div class="box">
+          <h3>Join Room</h3>
+          <label>Display name</label>
+          <input id="guestName" placeholder="Your name" />
+          <label>Room ID</label>
+          <input id="roomIdInput" placeholder="e.g. abc12345" />
+          <label>Join code</label>
+          <input id="codeInput" placeholder="6-digit code" />
+          <button id="joinBtn">Join</button>
+          <div class="muted">If you have a link, it fills the Room ID automatically.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chat" class="card hidden">
+      <div class="topbar">
+        <div>
+          <strong id="roomLabel">Room:</strong> <span id="roomIdLabel"></span>
+          <span class="dot"></span>
+          <span id="roleLabel"></span>
+        </div>
+        <div class="actions">
+          <button id="copyLinkBtn" title="Copy invite link">Copy Link</button>
+          <button id="endBtn" class="danger" title="End & delete room">End Room</button>
+          <button id="leaveBtn" title="Leave room">Leave</button>
+        </div>
+      </div>
+
+      <div id="messages"></div>
+
+      <div class="composer">
+        <input id="msgInput" placeholder="Type a message..." />
+        <input type="file" id="fileInput" accept="image/*,video/*,image/gif" />
+        <button id="sendBtn">Send</button>
+      </div>
+    </section>
+
+    <footer>
+      <small>All messages are relayed only in-memory and are erased when the room ends or becomes empty.</small>
+    </footer>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
